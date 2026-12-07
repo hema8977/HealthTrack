@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, ClipboardCheck, Clock, TrendingDown, TrendingUp, Minus } from 'lucide-react';
+import { Activity, ClipboardCheck, Clock, Minus, TrendingDown, TrendingUp } from 'lucide-react';
 import { formatTrendLabel, formatUtcTimestamp, getSeverityMeta } from '../../utils/formatters';
 
 export default function OverviewCards({ symptoms, analytics }) {
@@ -15,19 +15,24 @@ export default function OverviewCards({ symptoms, analytics }) {
   const latestSeverityMeta = latestSymptom ? getSeverityMeta(latestSymptom.severity) : null;
 
   return (
-    <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Overview metrics">
+    <section
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4"
+      aria-label="Overview metrics"
+    >
       {/* Total Symptom Logs */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="website-card p-5 animate-fade-up">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Total Symptom Logs
           </span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
             <ClipboardCheck className="h-5 w-5" />
           </div>
         </div>
         <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-3xl font-bold text-[#172554]">{totalLogs}</span>
+          <span className="text-3xl font-extrabold tracking-tight text-[#172554]">
+            {totalLogs}
+          </span>
           <span className="text-xs text-slate-500">
             ({stats?.records_last_30_days ?? 0} in last 30d)
           </span>
@@ -35,17 +40,17 @@ export default function OverviewCards({ symptoms, analytics }) {
       </div>
 
       {/* Average Severity */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="website-card p-5 animate-fade-up delay-75">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Average Severity
           </span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-[#0D9488]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-[#0D9488]">
             <Activity className="h-5 w-5" />
           </div>
         </div>
         <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-3xl font-bold text-[#172554]">
+          <span className="text-3xl font-extrabold tracking-tight text-[#172554]">
             {avgSeverity !== null && avgSeverity !== undefined ? avgSeverity.toFixed(2) : '—'}
           </span>
           <span className="text-xs text-slate-500">
@@ -57,19 +62,22 @@ export default function OverviewCards({ symptoms, analytics }) {
       </div>
 
       {/* Most Recent Symptom */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="website-card p-5 animate-fade-up delay-150">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Most Recent Symptom
           </span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-[#172554]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-[#172554]">
             <Clock className="h-5 w-5" />
           </div>
         </div>
         {latestSymptom ? (
           <div className="mt-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="truncate text-sm font-semibold text-[#172554]" title={latestSymptom.symptom_description}>
+              <p
+                className="truncate text-sm font-bold text-[#172554]"
+                title={latestSymptom.symptom_description}
+              >
                 {latestSymptom.symptom_description}
               </p>
               <span
@@ -88,17 +96,19 @@ export default function OverviewCards({ symptoms, analytics }) {
       </div>
 
       {/* Overall Severity Trend */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="website-card p-5 animate-fade-up delay-225">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             Overall Trend
           </span>
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-[#2563EB]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB]">
             <TrendIcon className="h-5 w-5" />
           </div>
         </div>
         <div className="mt-3">
-          <span className="text-xl font-bold text-[#172554]">{formatTrendLabel(trend)}</span>
+          <span className="text-xl font-extrabold text-[#172554]">
+            {formatTrendLabel(trend)}
+          </span>
           <p className="mt-1 text-xs text-slate-500">
             {stats?.trend_delta !== null && stats?.trend_delta !== undefined
               ? `Recent vs historical: ${stats.trend_delta >= 0 ? '+' : ''}${stats.trend_delta} pts`

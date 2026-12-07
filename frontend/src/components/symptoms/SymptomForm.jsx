@@ -64,11 +64,14 @@ export default function SymptomForm({ activePatientId, onSymptomCreated }) {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="website-card p-6 sm:p-7 animate-fade-up">
       <div className="mb-5">
-        <h2 className="text-lg font-semibold text-[#172554]">Record Symptom</h2>
+        <span className="inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#2563EB]">
+          Quick Entry
+        </span>
+        <h2 className="mt-2 text-lg font-bold text-[#172554]">Log a Symptom</h2>
         <p className="mt-1 text-xs text-slate-500">
-          Log a new symptom entry. Timestamps are automatically recorded in UTC by the server.
+          Timestamps are automatically generated in UTC by the HealthTrack backend.
         </p>
       </div>
 
@@ -86,7 +89,7 @@ export default function SymptomForm({ activePatientId, onSymptomCreated }) {
             value={patientId}
             onChange={(e) => setPatientId(e.target.value)}
             placeholder="e.g. demo-patient-001"
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10"
           />
         </div>
 
@@ -102,13 +105,13 @@ export default function SymptomForm({ activePatientId, onSymptomCreated }) {
             rows={3}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe the symptom (e.g., Mild tension headache, Afternoon fatigue)"
+            placeholder="Describe how you feel (e.g., Mild tension headache, Afternoon fatigue)"
             maxLength={500}
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-100"
+            className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-[#2563EB] focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10"
           />
         </div>
 
-        <div>
+        <div className="rounded-xl border border-slate-100 bg-slate-50/80 p-3.5">
           <div className="mb-2 flex items-center justify-between">
             <label
               htmlFor="symptom-severity"
@@ -117,7 +120,7 @@ export default function SymptomForm({ activePatientId, onSymptomCreated }) {
               Severity Rating (1 – 10)
             </label>
             <span
-              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${severityMeta.badgeClass}`}
+              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors duration-200 ${severityMeta.badgeClass}`}
             >
               {severity}/10 • {severityMeta.label}
             </span>
@@ -132,7 +135,7 @@ export default function SymptomForm({ activePatientId, onSymptomCreated }) {
             onChange={(e) => setSeverity(Number(e.target.value))}
             className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-[#2563EB]"
           />
-          <div className="mt-1 flex justify-between text-[11px] text-slate-400">
+          <div className="mt-1.5 flex justify-between text-[11px] text-slate-400">
             <span>1 (Minimal)</span>
             <span>5 (Moderate)</span>
             <span>10 (Severe)</span>
@@ -140,21 +143,21 @@ export default function SymptomForm({ activePatientId, onSymptomCreated }) {
         </div>
 
         {validationError && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+          <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 animate-fade-in">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{validationError}</span>
           </div>
         )}
 
         {serverError && (
-          <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
+          <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700 animate-fade-in">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{serverError}</span>
           </div>
         )}
 
         {successMessage && (
-          <div className="flex items-start gap-2 rounded-lg border border-teal-200 bg-teal-50 p-3 text-xs text-teal-800">
+          <div className="flex items-start gap-2 rounded-xl border border-teal-200 bg-teal-50 p-3 text-xs text-teal-800 animate-fade-in">
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]" />
             <span>{successMessage}</span>
           </div>
@@ -163,7 +166,7 @@ export default function SymptomForm({ activePatientId, onSymptomCreated }) {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-blue-600/15 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>

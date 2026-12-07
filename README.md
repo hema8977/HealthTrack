@@ -108,15 +108,17 @@ HealthTrack/
 │   │   │   ├── analytics/
 │   │   │   │   └── AnalyticsCharts.jsx
 │   │   │   ├── dashboard/
-│   │   │   │   ├── OverviewCards.jsx
-│   │   │   │   └── Sidebar.jsx
+│   │   │   │   └── OverviewCards.jsx
+│   │   │   ├── layout/
+│   │   │   │   └── Navbar.jsx
 │   │   │   └── symptoms/
 │   │   │       ├── SymptomForm.jsx
 │   │   │       └── SymptomHistoryTable.jsx
 │   │   ├── hooks/
 │   │   │   └── useHealthTrackData.js
 │   │   ├── pages/
-│   │   │   └── DashboardPage.jsx
+│   │   │   ├── HealthTrackSite.jsx
+│   │   │   └── LoginPage.jsx
 │   │   ├── services/
 │   │   │   └── api.js
 │   │   ├── utils/
